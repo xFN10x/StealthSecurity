@@ -1,6 +1,8 @@
 package fn10.mods.stealthsecurity;
 
 import com.mojang.logging.LogUtils;
+import fn10.mods.stealthsecurity.reg.SSBlocks;
+import fn10.mods.stealthsecurity.reg.SSItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -38,16 +40,13 @@ public class StealthSecurity {
     public static final String MODID = "stealthsecurity";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     public StealthSecurity(IEventBus modEventBus, ModContainer modContainer) {
-        // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
-        BLOCKS.register(modEventBus);
-        ITEMS.register(modEventBus);
+        SSBlocks.reg(modEventBus);
+        SSItems.reg(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us

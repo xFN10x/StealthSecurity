@@ -1,0 +1,7 @@
+// 26.1	2026-12-21T15:13:42.3439308	Model Definitions - stealthsecurity
+3e3a4e2e50adbd0abfd3a6bbd592d399a8cf90cc assets/stealthsecurity/blockstates/finiranium_block.json
+9b762745c5803678eb042bb0205ac363891d3d59 assets/stealthsecurity/blockstates/finiranium_ore.json
+90df324f5c1dedc721495b3b91bbd4f572be9821 assets/stealthsecurity/items/finiranium_block.json
+5f555b32aee9d7c8e57fd66d229d20986e73b695 assets/stealthsecurity/items/finiranium_ore.json
+2c05f3565c7ece022d6009a7cac14342d7e8fff0 assets/stealthsecurity/models/block/finiranium_block.json
+ee3b1c65fbb636a2c08a35946cd94bef3982ab79 assets/stealthsecurity/models/block/finiranium_ore.json
