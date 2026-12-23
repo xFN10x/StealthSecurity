@@ -4,6 +4,7 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -21,4 +22,6 @@ public class SSAttachments {
     public static final Supplier<AttachmentType<List<Pair<Long, BlockPos>>>> FINIRADIATION_CHUNK = ATTACHMENT_TYPES.register(
             "finiradiation_chunk", () -> AttachmentType.builder((Supplier<List<Pair<Long, BlockPos>>>) List::of).serialize(Codec.list(Codec.pair(Codec.LONG, BlockPos.CODEC)).fieldOf("finiradiation_chunk")).build()
     );
+
+    public static void reg(IEventBus bus) { ATTACHMENT_TYPES.register(bus); }
 }

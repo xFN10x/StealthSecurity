@@ -1,6 +1,8 @@
 package fn10.mods.stealthsecurity;
 
 import com.mojang.logging.LogUtils;
+import fn10.mods.stealthsecurity.reg.SSAttachments;
+import fn10.mods.stealthsecurity.reg.SSBlockEntityTypes;
 import fn10.mods.stealthsecurity.reg.SSBlocks;
 import fn10.mods.stealthsecurity.reg.SSItems;
 import net.minecraft.client.Minecraft;
@@ -47,6 +49,9 @@ public class StealthSecurity {
 
         SSBlocks.reg(modEventBus);
         SSItems.reg(modEventBus);
+        SSAttachments.reg(modEventBus);
+        SSBlockEntityTypes.reg(modEventBus);
+
         CREATIVE_MODE_TABS.register(modEventBus);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
