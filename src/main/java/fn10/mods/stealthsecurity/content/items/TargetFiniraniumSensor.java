@@ -1,6 +1,6 @@
 package fn10.mods.stealthsecurity.content.items;
 
-import fn10.mods.stealthsecurity.content.blockentities.EndSickeningBlockEntity;
+import fn10.mods.stealthsecurity.content.FiniraniumHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -19,7 +19,7 @@ public class TargetFiniraniumSensor extends Item {
         Level level = context.getLevel();
         BlockPos clickedBlockPos = context.getClickedPos();
 
-        context.getPlayer().sendSystemMessage(Component.literal("Target block finiradiation: " + EndSickeningBlockEntity.getFiniradiation(clickedBlockPos, level)));
+        context.getPlayer().sendSystemMessage(Component.literal("Target block finiradiation: " + FiniraniumHelper.getFiniradiation(clickedBlockPos, level)));
         return InteractionResult.SUCCESS;
     }
 }

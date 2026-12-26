@@ -1,14 +1,20 @@
 package fn10.mods.stealthsecurity.reg;
 
+import com.jcraft.jorbis.Block;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import io.netty.buffer.ByteBuf;
+import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -18,9 +24,15 @@ import static fn10.mods.stealthsecurity.StealthSecurity.MODID;
 public class SSAttachments {
     // Create the DeferredRegister for attachment types
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
-
-    public static final Supplier<AttachmentType<List<Pair<Long, BlockPos>>>> FINIRADIATION_CHUNK = ATTACHMENT_TYPES.register(
-            "finiradiation_chunk", () -> AttachmentType.builder((Supplier<List<Pair<Long, BlockPos>>>) List::of).serialize(Codec.list(Codec.pair(Codec.LONG, BlockPos.CODEC)).fieldOf("finiradiation_chunk")).build()
+    private static final StreamCodec<ByteBuf, Map<BlockPos, Long>> ENTRY_STREAM_CODEC = ByteBufCodecs.map(
+            HashMap::new,
+            BlockPos.STREAM_CODEC,
+            ByteBufCodecs.LONG
+    );
+    public static final Supplier<AttachmentType<Map<BlockPos, Long>>> FINIRADIATION_CHUNK = ATTACHMENT_TYPES.register(
+            "finiradiation_chunk", () -> AttachmentType.builder(Map::<BlockPos, Long>of)
+                    .sync(ENTRY_STREAM_CODEC)
+                    .serialize(Codec.unboundedMap(BlockPos.CODEC.fieldOf("localPos").codec(), Codec.LONG.fieldOf("radiation").codec()).fieldOf("finiradiation")).build()
     );
 
     public static void reg(IEventBus bus) { ATTACHMENT_TYPES.register(bus); }

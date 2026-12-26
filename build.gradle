@@ -11,6 +11,18 @@ group = mod_group_id
 repositories {
     mavenLocal()
     maven { url = "https://maven.blamejared.com/" }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        // forRepositories(fg.repository) // Uncomment when using ForgeGradle
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 base {
@@ -98,6 +110,8 @@ dependencies {
      compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
      runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
+    runtimeOnly "maven.modrinth:l6YH9Als:u4Ha0T7H" // spark
+
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
     // The group id is ignored when searching -- in this case, it is "blank"
@@ -152,6 +166,10 @@ publishing {
             url "file://${project.projectDir}/repo"
         }
     }
+}
+
+tasks.named('createMinecraftArtifacts') {
+    dependsOn 'generateModMetadata'
 }
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.
