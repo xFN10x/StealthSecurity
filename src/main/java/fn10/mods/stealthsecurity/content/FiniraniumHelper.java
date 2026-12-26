@@ -41,11 +41,11 @@ public class FiniraniumHelper {
     protected static HashMap<Integer, ImmutableList<Pair<Long, BlockPos>>> finiradationCache;
 
     public static Long getFiniradiation(BlockPos localPos, ChunkAccess localChunk, @Nullable Function<Long, Long> modify) {
-        Map<BlockPos, Long> data = new HashMap<>(localChunk.getData(SSAttachments.FINIRADIATION_CHUNK));
+        Map<BlockPos, Long> data = localChunk.getData(SSAttachments.FINIRADIATION_CHUNK);
         Long returning = data.getOrDefault(localPos, 0L);
         if (modify == null) return returning;
         data.put(localPos, modify.apply(returning));
-        localChunk.setData(SSAttachments.FINIRADIATION_CHUNK, data);
+        localChunk.markUnsaved();
         return returning;
     }
 
